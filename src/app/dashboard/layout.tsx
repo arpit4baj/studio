@@ -43,18 +43,6 @@ import {
   SidebarInset,
 } from '@/components/ui/sidebar';
 
-const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/dashboard/events', icon: Calendar, label: 'Event Management' },
-  {
-    href: '/dashboard/communication',
-    icon: MessageSquare,
-    label: 'Communication & Announcement',
-  },
-  { href: '/dashboard/committees', icon: FolderKanban, label: 'Club Profile' },
-  { href: '/dashboard/docs', icon: Book, label: 'Documentation' },
-];
-
 export default function DashboardLayout({
   children,
 }: {
@@ -94,10 +82,13 @@ export default function DashboardLayout({
 
               <SidebarMenuItem>
                 <SidebarMenuButton
+                  asChild
                   isActive={pathname.startsWith('/dashboard/members')}
                 >
-                  <Users />
-                  Member Management
+                   <Link href="/dashboard/members">
+                    <Users />
+                    Member Management
+                  </Link>
                 </SidebarMenuButton>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
@@ -158,7 +149,10 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === '/dashboard/docs'}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith('/dashboard/docs')}
+                >
                   <Link href="/dashboard/docs">
                     <Book />
                     Documentation
@@ -167,32 +161,34 @@ export default function DashboardLayout({
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
-          <SidebarFooter className="p-4 flex flex-col gap-1">
-            <SidebarMenu>
-               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/settings')}>
-                  <Link href="/dashboard/settings">
-                    <Settings />
-                    Admin Settings
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="#">
-                    <LifeBuoy />
-                    Solution
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+          <SidebarFooter>
+             <SidebarMenu>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton
+                        asChild
+                        isActive={pathname.startsWith('/dashboard/settings')}
+                    >
+                        <Link href="/dashboard/settings">
+                            <Settings />
+                            Admin Settings
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton>
+                        <LifeBuoy />
+                        Support
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
             </SidebarMenu>
           </SidebarFooter>
         </Sidebar>
-
-        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-60">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
+          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
             <SidebarTrigger className="sm:hidden" />
-            <div className="flex-1"></div>
+            <div className="relative ml-auto flex-1 md:grow-0">
+              {/* Search input can go here if needed */}
+            </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -201,10 +197,11 @@ export default function DashboardLayout({
                   className="overflow-hidden rounded-full"
                 >
                   <Avatar>
-                    {userAvatar && (
-                      <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" />
-                    )}
-                    <AvatarFallback>AJ</AvatarFallback>
+                    <AvatarImage
+                      src={userAvatar?.imageUrl}
+                      alt="User avatar"
+                    />
+                    <AvatarFallback>U</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
@@ -218,9 +215,7 @@ export default function DashboardLayout({
               </DropdownMenuContent>
             </DropdownMenu>
           </header>
-          <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
-            {children}
-          </main>
+          <SidebarInset>{children}</SidebarInset>
         </div>
       </div>
     </SidebarProvider>
