@@ -7,6 +7,12 @@
       "imageHint": "students collaborating"
     },
     {
+      "id": "features-section",
+      "description": "A diverse group of students working together at a large table.",
+      "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMHdvcmtpbmclMjB0b2dldGhlcnxlbnwwfHx8fDE3NjQzMTEwNjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students working"
+    },
+    {
       "id": "avatar-1",
       "description": "Avatar for a male student.",
       "imageUrl": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdHVkZW50JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY0MTk3MTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",

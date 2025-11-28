@@ -54,6 +54,8 @@ const features = [
 
 export default function LandingPage() {
   const heroImage = placeholderImages.find(p => p.id === 'hero-landing');
+  const featuresImage = placeholderImages.find(p => p.id === 'features-section');
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
@@ -101,28 +103,39 @@ export default function LandingPage() {
         </section>
 
         <section id="features" className="container mx-auto py-16 px-4 md:px-6">
-          <div className="mb-12 text-center">
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl font-headline">
-              Powerful Features, Effortless Management
-            </h2>
-            <p className="mt-3 max-w-2xl mx-auto text-lg text-muted-foreground">
-              Everything you need to run your club efficiently, all in one place.
-            </p>
-          </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <Card key={feature.title} className="flex flex-col">
-                <CardHeader className="flex flex-row items-start gap-4 space-y-0 pb-4">
-                  <div className="rounded-full bg-primary/10 p-3 flex items-center justify-center">
-                    {feature.icon}
-                  </div>
-                  <CardTitle className="text-xl font-bold font-headline pt-3">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+             <div className="mb-12 md:mb-0">
+                <h2 className="text-3xl font-bold tracking-tight md:text-4xl font-headline">
+                Powerful Features, Effortless Management
+                </h2>
+                <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
+                Everything you need to run your club efficiently, all in one place.
+                </p>
+                <div className="relative mt-8 h-80 w-full rounded-xl shadow-lg">
+                    {featuresImage && <Image
+                        src={featuresImage.imageUrl}
+                        alt={featuresImage.description}
+                        fill
+                        className="object-cover rounded-xl"
+                        data-ai-hint={featuresImage.imageHint}
+                    />}
+                </div>
+            </div>
+            <div className="grid gap-8 sm:grid-cols-2">
+                {features.slice(0,4).map((feature) => (
+                <div key={feature.title} className="flex flex-col">
+                    <div className="flex flex-row items-start gap-4">
+                        <div className="rounded-full bg-primary/10 p-3 flex items-center justify-center">
+                            {feature.icon}
+                        </div>
+                        <div>
+                            <h3 className="text-xl font-bold font-headline">{feature.title}</h3>
+                            <p className="text-muted-foreground mt-1">{feature.description}</p>
+                        </div>
+                    </div>
+                </div>
+                ))}
+            </div>
           </div>
         </section>
       </main>
