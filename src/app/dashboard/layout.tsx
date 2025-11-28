@@ -55,14 +55,14 @@ export default function DashboardLayout({
     <SidebarProvider>
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
         <Sidebar>
-          <SidebarHeader>
-            <div className="flex h-16 items-center gap-2 border-b px-6">
+          <SidebarHeader className="p-2">
+            <div className="flex h-12 items-center justify-center gap-2">
               <Link
                 href="/dashboard"
                 className="flex items-center gap-2 font-semibold"
               >
                 <Logo className="h-6 w-6 text-primary" />
-                <span className="">Club Central</span>
+                <span className="sr-only">Club Central</span>
               </Link>
             </div>
           </SidebarHeader>
@@ -72,10 +72,11 @@ export default function DashboardLayout({
                 <SidebarMenuButton
                   asChild
                   isActive={pathname === '/dashboard'}
+                  tooltip="Dashboard"
                 >
                   <Link href="/dashboard">
                     <LayoutDashboard />
-                    Dashboard
+                    <span>Dashboard</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -84,10 +85,11 @@ export default function DashboardLayout({
                 <SidebarMenuButton
                   asChild
                   isActive={pathname.startsWith('/dashboard/members')}
+                  tooltip="Member Management"
                 >
                    <Link href="/dashboard/members">
                     <Users />
-                    Member Management
+                    <span>Member Management</span>
                   </Link>
                 </SidebarMenuButton>
                 <SidebarMenuSub>
@@ -97,7 +99,8 @@ export default function DashboardLayout({
                       isActive={pathname === '/dashboard/members'}
                     >
                       <Link href="/dashboard/members">
-                        <UsersRound /> View all members
+                        <UsersRound /> 
+                        <span>View all members</span>
                       </Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
@@ -107,7 +110,8 @@ export default function DashboardLayout({
                       isActive={pathname === '/dashboard/members/add'}
                     >
                       <Link href="/dashboard/members/add">
-                        <UserPlus /> Add / edit members
+                        <UserPlus /> 
+                        <span>Add / edit members</span>
                       </Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
@@ -118,10 +122,11 @@ export default function DashboardLayout({
                 <SidebarMenuButton
                   asChild
                   isActive={pathname.startsWith('/dashboard/events')}
+                  tooltip="Event Management"
                 >
                   <Link href="/dashboard/events">
                     <Calendar />
-                    Event Management
+                    <span>Event Management</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -130,10 +135,11 @@ export default function DashboardLayout({
                 <SidebarMenuButton
                   asChild
                   isActive={pathname.startsWith('/dashboard/communication')}
+                   tooltip="Communication"
                 >
                   <Link href="/dashboard/communication">
                     <MessageSquare />
-                    Communication & Announcement
+                    <span>Communication</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -141,10 +147,11 @@ export default function DashboardLayout({
                 <SidebarMenuButton
                   asChild
                   isActive={pathname.startsWith('/dashboard/committees')}
+                   tooltip="Club Profile"
                 >
                   <Link href="/dashboard/committees">
                     <FolderKanban />
-                    Club Profile
+                    <span>Club Profile</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -152,10 +159,11 @@ export default function DashboardLayout({
                 <SidebarMenuButton
                   asChild
                   isActive={pathname.startsWith('/dashboard/docs')}
+                  tooltip="Documentation"
                 >
                   <Link href="/dashboard/docs">
                     <Book />
-                    Documentation
+                    <span>Documentation</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -167,24 +175,25 @@ export default function DashboardLayout({
                     <SidebarMenuButton
                         asChild
                         isActive={pathname.startsWith('/dashboard/settings')}
+                        tooltip="Settings"
                     >
                         <Link href="/dashboard/settings">
                             <Settings />
-                            Admin Settings
+                            <span>Admin Settings</span>
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton>
+                    <SidebarMenuButton tooltip="Support">
                         <LifeBuoy />
-                        Support
+                        <span>Support</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
           </SidebarFooter>
         </Sidebar>
         <div className="flex flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+          <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background px-4 sm:px-6">
             <SidebarTrigger className="sm:hidden" />
             <div className="relative ml-auto flex-1 md:grow-0">
               {/* Search input can go here if needed */}
