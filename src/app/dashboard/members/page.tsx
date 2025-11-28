@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -32,9 +33,11 @@ export default function MembersPage() {
                     Manage your club's members and their roles.
                 </CardDescription>
             </div>
-            <Button>
+            <Button asChild>
+              <Link href="/dashboard/members/add">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 Add Member
+              </Link>
             </Button>
         </div>
         <div className="relative mt-4">
